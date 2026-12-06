@@ -1,5 +1,7 @@
 # Crumbtrail
 
+![A recipe notebook with travel stamps, a breadcrumb trail, and a bowl of roasted vegetables](docs/readme-header.jpg)
+
 A food discovery app for Android and iOS. Follow crumbs across cuisines, collect country stamps, and discover places to eat nearby.
 
 I started this project as Recipe Compose to learn Jetpack Compose. It grew into Crumbtrail, with recipe discovery and Yelp restaurant search in one app. Android uses Compose and iOS uses SwiftUI, with shared Kotlin code for feature state, networking, and persistence.
