@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B709D1426D8248629A2A3031 /* Animation+Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B709D1426D8248629A2A3032 /* Animation+Onboarding.swift */; };
 		A10000000000000000000001 /* RecipeComposeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* RecipeComposeApp.swift */; };
 		A10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* ContentView.swift */; };
 		A10000000000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* Assets.xcassets */; };
@@ -30,6 +31,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		B709D1426D8248629A2A3032 /* Animation+Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Animation+Onboarding.swift"; sourceTree = "<group>"; };
 		A20000000000000000000001 /* RecipeComposeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeComposeApp.swift; sourceTree = "<group>"; };
 		A20000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A20000000000000000000003 /* iosApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iosApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -77,6 +79,7 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000001 /* RecipeComposeApp.swift */,
+				B709D1426D8248629A2A3032 /* Animation+Onboarding.swift */,
 				A20000000000000000000002 /* ContentView.swift */,
 				A20000000000000000000006 /* RecipeViewModel.swift */,
 				A20000000000000000000029 /* RecipeDetailsViewModel.swift */,
@@ -206,6 +209,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000001 /* RecipeComposeApp.swift in Sources */,
+				B709D1426D8248629A2A3031 /* Animation+Onboarding.swift in Sources */,
 				A10000000000000000000002 /* ContentView.swift in Sources */,
 				A10000000000000000000008 /* NearbyView.swift in Sources */,
 				A10000000000000000000007 /* RecipeViews.swift in Sources */,

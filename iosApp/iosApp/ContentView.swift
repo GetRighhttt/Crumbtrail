@@ -235,7 +235,7 @@ private struct OnboardingView: View {
 
             TabView(selection: $page) {
                 ForEach(Page.allCases, id: \.self) { item in
-                    Slide(page: item).tag(item)
+                    Slide(page: item, isActive: page == item).tag(item)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -303,6 +303,7 @@ private struct OnboardingView: View {
 
     private struct Slide: View {
         let page: Page
+        let isActive: Bool
         @Environment(\.colorScheme) private var colorScheme
 
         private let countries = ["Italy", "Mexico", "Japan", "France", "India", "Greece"]
@@ -335,6 +336,7 @@ private struct OnboardingView: View {
                         case .save: recipeCard
                         }
                     }
+                    .onboardingCardWiggle(isActive: isActive)
                     .frame(maxWidth: .infinity, minHeight: 242)
                     .padding(.top, 22)
                     Label { Text(copy.tip) } icon: {
