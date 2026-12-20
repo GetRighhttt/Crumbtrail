@@ -21,7 +21,7 @@ struct ContentView: View {
             case .splash, .onboarding:
                 ZStack {
                     OnboardingView {
-                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.32)) {
+                        withAnimation(reduceMotion ? nil : .onboardingToWelcome) {
                             model.showWelcome()
                         }
                     }
@@ -184,8 +184,7 @@ private struct BrandScreen: View {
         .opacity(visible ? 1 : 0)
         .onAppear {
             guard showsProgress else { return }
-            let entrance = Double(SplashTiming.shared.entranceMillis) / 1_000
-            withAnimation(reduceMotion ? nil : .easeInOut(duration: entrance)) { entered = true }
+            withAnimation(reduceMotion ? nil : .crumbtrailSplashEntrance) { entered = true }
         }
     }
 }
@@ -235,7 +234,7 @@ private struct OnboardingView: View {
 
             TabView(selection: $page) {
                 ForEach(Page.allCases, id: \.self) { item in
-                    Slide(page: item).tag(item)
+                    Slide(page: item, isActive: page == item).tag(item)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -298,11 +297,12 @@ private struct OnboardingView: View {
     }
 
     private func show(_ item: Page) {
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.24)) { page = item }
+        withAnimation(reduceMotion ? nil : .onboardingPageChange) { page = item }
     }
 
     private struct Slide: View {
         let page: Page
+        let isActive: Bool
         @Environment(\.colorScheme) private var colorScheme
 
         private let countries = ["Italy", "Mexico", "Japan", "France", "India", "Greece"]
@@ -335,6 +335,7 @@ private struct OnboardingView: View {
                         case .save: recipeCard
                         }
                     }
+                    .onboardingCardWiggle(isActive: isActive)
                     .frame(maxWidth: .infinity, minHeight: 242)
                     .padding(.top, 22)
                     Label { Text(copy.tip) } icon: {

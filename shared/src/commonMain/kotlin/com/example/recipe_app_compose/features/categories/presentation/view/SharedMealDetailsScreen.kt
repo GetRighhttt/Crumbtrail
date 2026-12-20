@@ -38,9 +38,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.rememberAsyncImagePainter
 import com.example.recipe_app_compose.core.components.BackTopAppBar
 import com.example.recipe_app_compose.core.components.AppLoadingIndicator
+import com.example.recipe_app_compose.core.components.RecipePhoto
 import com.example.recipe_app_compose.features.categories.domain.model.details.MealDetails
 import com.example.recipe_app_compose.shared.generated.resources.Res
 import com.example.recipe_app_compose.shared.generated.resources.action_close
@@ -198,8 +198,8 @@ fun SharedMealDetailsScreen(
                 }
             }
             item {
-                androidx.compose.foundation.Image(
-                    painter = rememberAsyncImagePainter(meal.imageUrl),
+                RecipePhoto(
+                    imageUrl = meal.imageUrl,
                     contentDescription = meal.name,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(16.dp)),

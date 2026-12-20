@@ -82,7 +82,7 @@ fun AppMediaCard(
 
 @Composable
 fun AppHorizontalMediaCard(
-    painter: Painter,
+    imageUrl: String?,
     imageDescription: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -96,8 +96,8 @@ fun AppHorizontalMediaCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Image(
-                painter = painter,
+            RecipePhoto(
+                imageUrl = imageUrl,
                 contentDescription = imageDescription,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(imageSize).clip(AppCardShape),

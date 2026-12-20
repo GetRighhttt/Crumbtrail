@@ -26,13 +26,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import com.example.recipe_app_compose.core.animation.animateWithFrameTime
 import com.example.recipe_app_compose.shared.generated.resources.Res
 import com.example.recipe_app_compose.shared.generated.resources.onboarding_completion_description
 import com.example.recipe_app_compose.shared.generated.resources.onboarding_completion_title
 import com.example.recipe_app_compose.shared.generated.resources.crumb_mark
 import com.example.recipe_app_compose.ui.theme.AppSpacing
-import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -52,9 +50,10 @@ fun OnboardingCompletionOverlay(
     val currentOnFinished by rememberUpdatedState(onFinished)
 
     LaunchedEffect(Unit) {
-        animateWithFrameTime(durationMillis = 450) { messageProgress = it }
-        delay(900)
-        animateWithFrameTime(durationMillis = 900) { overlayAlpha = 1f - it }
+        playOnboardingCompletion(
+            onMessageProgress = { messageProgress = it },
+            onOverlayAlpha = { overlayAlpha = it },
+        )
         currentOnFinished()
     }
 

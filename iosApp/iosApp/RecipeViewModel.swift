@@ -71,7 +71,7 @@ final class RecipeViewModel: ObservableObject {
         do {
             try await Task.sleep(for: .milliseconds(reduceMotion ? 450 : 1_050))
             services.completeOnboarding()
-            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.32)) { startup = .ready }
+            withAnimation(reduceMotion ? nil : .welcomeToRecipes) { startup = .ready }
         } catch {
             return
         }
@@ -162,8 +162,7 @@ final class RecipeViewModel: ObservableObject {
 
     private func finishSplashIfReady(reduceMotion: Bool) {
         guard startup == .splash, splashElapsed, let onboardingCompleted else { return }
-        let fade = Double(SplashTiming.shared.fadeMillis) / 1_000
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: fade)) {
+        withAnimation(reduceMotion ? nil : .crumbtrailSplashExit) {
             startup = onboardingCompleted ? .ready : .onboarding
         }
     }

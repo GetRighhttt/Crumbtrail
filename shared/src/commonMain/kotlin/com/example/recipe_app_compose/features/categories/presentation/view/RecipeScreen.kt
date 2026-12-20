@@ -1,15 +1,8 @@
 package com.example.recipe_app_compose.features.categories.presentation.view
 
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,9 +52,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
-import coil3.compose.rememberAsyncImagePainter
 import com.example.recipe_app_compose.core.components.AppLoadingIndicator
+import com.example.recipe_app_compose.core.components.RecipePhoto
 import com.example.recipe_app_compose.core.util.Resource
 import com.example.recipe_app_compose.features.categories.data.CuisineTrail
 import com.example.recipe_app_compose.features.categories.domain.model.randommeal.RandomMeal
@@ -112,11 +104,7 @@ fun RecipeScreen(
     initialLoadEnabled: Boolean = true,
 ) {
     var initialLoadComplete by rememberSaveable { mutableStateOf(false) }
-    val contentAlpha by animateFloatAsState(
-        targetValue = if (initialLoadComplete) 1f else 0f,
-        animationSpec = tween(180),
-        label = "Explore entrance",
-    )
+    val contentAlpha by animateExploreEntrance(initialLoadComplete)
     LaunchedEffect(initialLoadEnabled) {
         if (initialLoadEnabled && !initialLoadComplete) {
             delay(1_200)
@@ -145,11 +133,10 @@ fun RecipeScreen(
         if (showingMilestone) {
             val motionEnabled = coroutineContext[MotionDurationScale]?.scaleFactor != 0f
             if (motionEnabled && !catalogComplete) {
-                delay(650)
-                trailOpacity.animateTo(0.15f, tween(160))
+                trailOpacity.dimForTrailMilestone()
             }
             seenRounds = completedRounds
-            trailOpacity.animateTo(1f, tween(220))
+            trailOpacity.restoreTrailOpacity()
         } else if (seenRounds == -1) {
             seenRounds = completedRounds
         }
@@ -222,8 +209,8 @@ fun TrailStampBanner(country: String) {
     }
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(tween(180)) + scaleIn(tween(220), initialScale = 0.94f),
-        exit = fadeOut(tween(320)) + shrinkVertically(tween(320)),
+        enter = trailNoticeEnter(),
+        exit = trailNoticeExit(),
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
@@ -384,7 +371,7 @@ private fun FeaturedMealCard(meal: RandomMeal, loading: Boolean, onClick: () -> 
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(painterResource(Res.drawable.nav_restaurant), null, tint = colors.onSurfaceVariant)
-                AsyncImage(meal.strMealThumb, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                RecipePhoto(meal.strMealThumb, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             }
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
@@ -421,8 +408,8 @@ internal fun BrowseRecipeRow(
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Image(
-                painter = rememberAsyncImagePainter(imageUrl),
+            RecipePhoto(
+                imageUrl = imageUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(56.dp).clip(RoundedCornerShape(10.dp)),

@@ -1,7 +1,6 @@
 package com.example.recipe_app_compose.features.categories.presentation.view
 
 import android.widget.Toast
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,8 +52,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
-import coil3.compose.rememberAsyncImagePainter
 import com.example.recipe_app_compose.core.components.AppLoadingIndicator
+import com.example.recipe_app_compose.core.components.RecipePhoto
 import com.example.recipe_app_compose.R
 import com.example.recipe_app_compose.core.components.ConfirmationDialog
 import com.example.recipe_app_compose.features.categories.domain.model.randommeal.RandomMeal
@@ -230,8 +229,8 @@ private fun MealDBItem(
                     horizontalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Image(
-                        painter = rememberAsyncImagePainter(meal.strMealThumb),
+                    RecipePhoto(
+                        imageUrl = meal.strMealThumb,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.size(AppSizes.SavedDishCardImage)

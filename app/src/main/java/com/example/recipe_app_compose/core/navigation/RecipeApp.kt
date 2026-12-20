@@ -1,8 +1,5 @@
 package com.example.recipe_app_compose.core.navigation
 
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -79,10 +76,10 @@ fun RecipeApp(
         navController = navController,
         startDestination = CategoryScreen.RecipeScreen.route,
         modifier = modifier,
-        enterTransition = { fadeIn(animationSpec = tween(durationMillis = 220)) },
-        exitTransition = { fadeOut(animationSpec = tween(durationMillis = 120)) },
-        popEnterTransition = { fadeIn(animationSpec = tween(durationMillis = 220)) },
-        popExitTransition = { fadeOut(animationSpec = tween(durationMillis = 120)) },
+        enterTransition = { recipeRouteEnter() },
+        exitTransition = { recipeRouteExit() },
+        popEnterTransition = { recipeRouteEnter() },
+        popExitTransition = { recipeRouteExit() },
     ) {
         composable(
             route = CategoryScreen.RecipeScreen.route

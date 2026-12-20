@@ -35,7 +35,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.rememberAsyncImagePainter
 import com.example.recipe_app_compose.core.components.AppHorizontalMediaCard
 import com.example.recipe_app_compose.core.components.AppLoadingIndicator
 import com.example.recipe_app_compose.core.components.ConfirmationDialog
@@ -141,7 +140,7 @@ private fun SharedFavoriteItem(
         backgroundContent = { SharedDeleteBackground(dismissState) },
     ) {
         AppHorizontalMediaCard(
-            painter = rememberAsyncImagePainter(meal.strMealThumb.orEmpty()),
+            imageUrl = meal.strMealThumb.orEmpty(),
             imageDescription = meal.strMeal,
             onClick = onClick,
             modifier = Modifier.fillMaxWidth(),

@@ -34,7 +34,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
@@ -120,11 +119,7 @@ fun OnboardingScreen(onFinished: () -> Unit, modifier: Modifier = Modifier) {
 
     fun show(index: Int) {
         scope.launch {
-            if (coroutineContext[MotionDurationScale]?.scaleFactor == 0f) {
-                pager.scrollToPage(index)
-            } else {
-                pager.animateScrollToPage(index)
-            }
+            pager.moveToOnboardingPage(index)
         }
     }
 

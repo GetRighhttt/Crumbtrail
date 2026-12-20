@@ -73,7 +73,7 @@ struct ExploreView: View {
             guard !initialLoadComplete else { return }
             do {
                 try await Task.sleep(for: .milliseconds(1_200))
-                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) {
+                withAnimation(reduceMotion ? nil : .exploreLoadingExit) {
                     initialLoadComplete = true
                 }
             } catch {
@@ -107,16 +107,16 @@ struct ExploreView: View {
         }
         if !reduceMotion && !catalogComplete {
             do {
-                try await Task.sleep(for: .milliseconds(650))
-                withAnimation(.easeIn(duration: 0.16)) { trailOpacity = 0.15 }
-                try await Task.sleep(for: .milliseconds(160))
+                try await Task.sleep(for: TrailMilestoneTiming.visibleDuration)
+                withAnimation(.trailMilestoneFade) { trailOpacity = 0.15 }
+                try await Task.sleep(for: TrailMilestoneTiming.fadeDuration)
             } catch {
                 trailOpacity = 1
                 return
             }
         }
         seenRounds = completedRounds
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.22)) { trailOpacity = 1 }
+        withAnimation(reduceMotion ? nil : .trailMilestoneRestore) { trailOpacity = 1 }
     }
 
     private var trailCard: some View {
@@ -361,7 +361,7 @@ private struct CrumbPressStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.94 : 1)
             .opacity(configuration.isPressed && reduceMotion ? 0.72 : 1)
             .contentShape(Rectangle())
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : .crumbButtonPress, value: configuration.isPressed)
     }
 }
 
@@ -689,14 +689,14 @@ private struct TrailStampBanner: View {
                         .strokeBorder(Color.recipeAccent.opacity(0.4), lineWidth: 1)
                 }
                 .padding(.bottom, 12)
-                .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.94)))
+                .transition(.trailStampBanner(reduceMotion: reduceMotion))
             }
         }
         .task(id: country) {
-            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.22)) { visible = true }
+            withAnimation(reduceMotion ? nil : .trailStampBannerEntrance) { visible = true }
             do {
-                try await Task.sleep(for: .milliseconds(3_200))
-                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.32)) { visible = false }
+                try await Task.sleep(for: TrailStampBannerTiming.visibleDuration)
+                withAnimation(reduceMotion ? nil : .trailStampBannerExit) { visible = false }
             } catch {
                 visible = false
             }
@@ -991,14 +991,12 @@ struct CrumbLoadingIndicator: View {
     var size: CGFloat = 24
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
-            let phase = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.23)
-            let angle = phase < 0.81 ? -12 * sin(phase / 0.81 * 2 * .pi) : 0
+        TimelineView(.crumbLoadingFrames(paused: reduceMotion)) { context in
             let crumb = Image("CrumbMark")
                 .resizable()
                 .scaledToFit()
                 .frame(width: size, height: size)
-                .rotationEffect(.degrees(reduceMotion ? 0 : angle))
+                .rotationEffect(CrumbLoadingMotion.rotation(at: context.date, reduceMotion: reduceMotion))
                 .accessibilityHidden(true)
             if inline {
                 HStack(spacing: 6) {
@@ -1072,7 +1070,7 @@ private struct RecipeDetailDisclosure<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Button {
-                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) {
+                withAnimation(reduceMotion ? nil : .recipeDetailDisclosure) {
                     expanded.toggle()
                 }
             } label: {
@@ -1089,7 +1087,7 @@ private struct RecipeDetailDisclosure<Content: View>: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 2)
                     .padding(.bottom, 12)
-                    .transition(reduceMotion ? .identity : .opacity)
+                    .transition(.recipeDetailDisclosure(reduceMotion: reduceMotion))
             }
         }
     }
@@ -1130,29 +1128,50 @@ struct RecipePhoto: View {
     let rawURL: String?
     let maxPixels: Int
     var fit = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var thumbnail: UIImage?
+    @State private var completedRequest: String?
+
+    private var requestKey: String { "\(maxPixels):\(rawURL ?? "")" }
 
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 Color.recipeCard
-                if let thumbnail {
+                if completedRequest == requestKey, let thumbnail {
                     Image(uiImage: thumbnail)
                         .resizable()
                         .aspectRatio(contentMode: fit ? .fit : .fill)
+                        .transition(.opacity)
+                } else if completedRequest != requestKey {
+                    CrumbLoadingIndicator(label: "Following the crumbs…", size: 24)
+                        .transition(.opacity)
                 } else {
-                    Image(systemName: "fork.knife").foregroundStyle(.secondary)
+                    Image("CrumbMark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
             .clipped()
         }
         .accessibilityHidden(true)
-        .task(id: rawURL) {
+        .task(id: requestKey) {
             thumbnail = nil
-            guard let rawURL, let url = URL(string: rawURL), url.host != nil else { return }
+            completedRequest = nil
+            let key = requestKey
+            guard let rawURL, let url = URL(string: rawURL),
+                  ["http", "https"].contains(url.scheme?.lowercased() ?? ""), url.host != nil else {
+                completedRequest = key
+                return
+            }
             let image = await RecipePhotoCache.load(url, maxPixels: maxPixels)
-            if !Task.isCancelled { thumbnail = image }
+            guard !Task.isCancelled else { return }
+            withAnimation(reduceMotion ? nil : .recipePhotoReveal) {
+                thumbnail = image
+                completedRequest = key
+            }
         }
     }
 }

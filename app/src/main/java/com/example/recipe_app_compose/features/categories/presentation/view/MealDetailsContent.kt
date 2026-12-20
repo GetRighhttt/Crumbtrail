@@ -1,8 +1,5 @@
 package com.example.recipe_app_compose.features.categories.presentation.view
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -56,7 +53,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil3.compose.rememberAsyncImagePainter
+import com.example.recipe_app_compose.core.components.RecipePhoto
 import com.example.recipe_app_compose.R
 import com.example.recipe_app_compose.features.categories.domain.model.details.MealDetails
 import com.example.recipe_app_compose.ui.theme.AppCardShape
@@ -114,8 +111,8 @@ internal fun MealDetailsContent(
 
     Column(modifier = modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy((-18).dp)) {
-            Image(
-                painter = rememberAsyncImagePainter(meal.imageUrl),
+            RecipePhoto(
+                imageUrl = meal.imageUrl,
                 contentDescription = meal.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -247,11 +244,7 @@ private fun RecipeSection(
 ) {
     var expanded by rememberSaveable(mealId) { mutableStateOf(false) }
     val expansionState = stringResource(if (expanded) R.string.section_expanded else R.string.section_collapsed)
-    val rotation by animateFloatAsState(
-        targetValue = if (expanded) 180f else 0f,
-        animationSpec = tween(durationMillis = 180),
-        label = "Recipe section chevron",
-    )
+    val rotation by animateSectionChevron(expanded)
 
     RecipeDetailRow(
         title = title,

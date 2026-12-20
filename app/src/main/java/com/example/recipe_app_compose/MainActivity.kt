@@ -5,8 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -238,11 +236,7 @@ class MainActivity : ComponentActivity() {
                     val contentUnderlapsTopBar by remember(scrollBehavior) {
                         derivedStateOf { (scrollBehavior?.state?.overlappedFraction ?: 0f) > 0.01f }
                     }
-                    val topBarElevation by animateDpAsState(
-                        targetValue = if (contentUnderlapsTopBar) 4.dp else 0.dp,
-                        animationSpec = tween(durationMillis = 180),
-                        label = "Top bar elevation",
-                    )
+                    val topBarElevation by animateTopBarElevation(contentUnderlapsTopBar)
                     val topBarModifier = if (scrollsBehindTopBar) {
                         Modifier.graphicsLayer {
                             shadowElevation = topBarElevation.toPx()
@@ -492,8 +486,7 @@ private fun ScreenInfoButton(page: ScreenInfoPage, onClick: () -> Unit) {
     IconButton(
         onClick = {
             scope.launch {
-                shadowPulse.animateTo(1f, tween(durationMillis = 75))
-                shadowPulse.animateTo(0f, tween(durationMillis = 220))
+                shadowPulse.playToolbarButtonPulse()
             }
             onClick()
         },

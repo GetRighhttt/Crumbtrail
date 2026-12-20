@@ -23,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import com.example.recipe_app_compose.core.animation.animateWithFrameTime
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
@@ -31,15 +30,7 @@ import com.example.recipe_app_compose.core.components.AppLoadingIndicator
 import com.example.recipe_app_compose.shared.generated.resources.Res
 import com.example.recipe_app_compose.shared.generated.resources.app_name
 import com.example.recipe_app_compose.ui.theme.AppSpacing
-import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
-
-/** Timing used by both platforms' branded splash screens. */
-object SplashTiming {
-    val entranceMillis = 650L
-    val holdMillis = 1_250L
-    val fadeMillis = 650L
-}
 
 /** Branded startup transition for the Compose host. */
 @Composable
@@ -53,14 +44,13 @@ fun RecipeComposeSplashScreen(
     val currentOnFinished by rememberUpdatedState(onFinished)
 
     LaunchedEffect(Unit) {
-        animateWithFrameTime(durationMillis = SplashTiming.entranceMillis) { entranceProgress = it }
-        delay(SplashTiming.holdMillis)
+        playSplashEntrance { entranceProgress = it }
         minimumDurationElapsed = true
     }
 
     LaunchedEffect(minimumDurationElapsed, destinationReady) {
         if (minimumDurationElapsed && destinationReady) {
-            animateWithFrameTime(durationMillis = SplashTiming.fadeMillis) { splashAlpha = 1f - it }
+            playSplashExit { splashAlpha = it }
             currentOnFinished()
         }
     }
@@ -86,12 +76,7 @@ fun RecipeComposeSplashScreen(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
-                modifier = Modifier.graphicsLayer {
-                    alpha = entranceProgress
-                    val scale = 0.92f + (entranceProgress * 0.08f)
-                    scaleX = scale
-                    scaleY = scale
-                },
+                modifier = Modifier.splashEntrance { entranceProgress },
             ) {
                 Surface(
                     shape = CircleShape,

@@ -1,6 +1,5 @@
 package com.example.recipe_app_compose.features.location.presentation
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,8 +50,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil3.compose.rememberAsyncImagePainter
 import com.example.recipe_app_compose.core.components.AppLoadingIndicator
+import com.example.recipe_app_compose.core.components.RecipePhoto
 import com.example.recipe_app_compose.features.location.domain.location.rememberLocationAccess
 import com.example.recipe_app_compose.features.location.domain.model.yelp.YelpShop
 import com.example.recipe_app_compose.features.location.domain.preferences.LocationPreferenceStore
@@ -494,8 +493,8 @@ private fun NearbyShopList(
                         horizontalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Image(
-                            painter = rememberAsyncImagePainter(shop.imageUrl),
+                        RecipePhoto(
+                            imageUrl = shop.imageUrl,
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.size(AppSizes.RestaurantCardImage)

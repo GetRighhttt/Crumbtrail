@@ -8,8 +8,10 @@ I started this project as Recipe Compose to learn Jetpack Compose. It grew into 
 
 | Android | iOS |
 | :---: | :---: |
-| <img src="docs/screenshots/android-crumb-trail.png" width="260" alt="Android Explore in dark mode with Italy stamped and Mexico as the next stop"> | <img src="docs/screenshots/ios-crumb-trail.png" width="260" alt="iOS Explore in light mode with Italy stamped and Mexico as the next stop"> |
+| <img src="docs/screenshots/android-crumb-trail.png" width="260" alt="Android Explore in dark mode with Italy stamped and Mexico as the next stop"> | <img src="docs/screenshots/ios-crumb-trail.png" width="260" alt="iOS Explore in dark mode with Italy stamped and Mexico as the next stop"> |
 
+- Follow Italy’s crumb, save Budino Di Ricotta, find Carbonara, and open a restaurant map. Touch rings mark taps and gestures. [iPhone walkthrough](docs/demo/crumbtrail-iphone-demo.mp4)
+- Open the trail’s Next stop, refresh a featured recipe, and visit the recipe’s website and YouTube page. See the help sheets and About in the same clip. [More actions on iPhone](docs/demo/crumbtrail-iphone-actions.mp4)
 - See discovery, country stamps, and saved recipes in the [Android](docs/demo/crumbtrail-android-onboarding.mp4) and [iOS](docs/demo/crumbtrail-ios-onboarding.mp4) onboarding demos.
 - Watch the [iOS demo](docs/demo/crumbtrail-ios-visited-countries.mp4) to see a crumb earn Italy’s stamp and appear in [Visited countries](docs/screenshots/ios-visited-countries.png).
 - Watch an [earlier iOS demo](docs/demo/crumbtrail-ios-trail.mov) to see Brazil complete a round and Canada become the next stop.

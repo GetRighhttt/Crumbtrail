@@ -1,6 +1,5 @@
 package com.example.recipe_app_compose.features.categories.presentation.view
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,8 +27,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.rememberAsyncImagePainter
 import com.example.recipe_app_compose.core.components.AppLoadingIndicator
+import com.example.recipe_app_compose.core.components.RecipePhoto
 import com.example.recipe_app_compose.core.components.CompactSearchField
 import com.example.recipe_app_compose.features.categories.domain.model.ingredient.Ingredient
 import com.example.recipe_app_compose.features.categories.presentation.RecipeStore
@@ -135,8 +134,8 @@ private fun DishSearchItem(
         color = MaterialTheme.colorScheme.background,
     ) {
         Column {
-            Image(
-                painter = rememberAsyncImagePainter(meal.strMealThumb.orEmpty()),
+            RecipePhoto(
+                imageUrl = meal.strMealThumb.orEmpty(),
                 contentDescription = meal.strMeal,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
